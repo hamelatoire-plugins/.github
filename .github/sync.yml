@@ -1,0 +1,46 @@
+# Files kept the same in every listed repository. Edit a file under sync/, merge, and the
+# sync workflow opens a pull request in each repository whose copy differs.
+# A new plugin repository must be added to the repos list below.
+group:
+  - files:
+      - source: sync/workflows/auto-author-assign.yml
+        dest: .github/workflows/auto-author-assign.yml
+    repos: |
+      hamelatoire-plugins/hamelatoire-plugins.github.io
+      hamelatoire-plugins/open-auto-filter
+      hamelatoire-plugins/open-auto-pitch
+      hamelatoire-plugins/open-bass-pedalboard
+      hamelatoire-plugins/open-bitcrusher
+      hamelatoire-plugins/open-channel-strip
+      hamelatoire-plugins/open-chorus
+      hamelatoire-plugins/open-compressor
+      hamelatoire-plugins/open-de-esser
+      hamelatoire-plugins/open-delay
+      hamelatoire-plugins/open-flanger
+      hamelatoire-plugins/open-gate
+      hamelatoire-plugins/open-guitar-tuner
+      hamelatoire-plugins/open-ir-loader
+      hamelatoire-plugins/open-key-detector
+      hamelatoire-plugins/open-limiter
+      hamelatoire-plugins/open-lofi
+      hamelatoire-plugins/open-loudness-meter
+      hamelatoire-plugins/open-multiband-compressor
+      hamelatoire-plugins/open-nam-player
+      hamelatoire-plugins/open-pad-sampler
+      hamelatoire-plugins/open-parametric-eq
+      hamelatoire-plugins/open-phaser
+      hamelatoire-plugins/open-pitch-shifter
+      hamelatoire-plugins/open-pitch-to-midi
+      hamelatoire-plugins/open-plugins-bundle
+      hamelatoire-plugins/open-reverb
+      hamelatoire-plugins/open-ring-modulator
+      hamelatoire-plugins/open-saturator
+      hamelatoire-plugins/open-spectrum-analyzer
+      hamelatoire-plugins/open-step-sequencer
+      hamelatoire-plugins/open-stereo-expander
+      hamelatoire-plugins/open-stereo-scope
+      hamelatoire-plugins/open-transient-shaper
+      hamelatoire-plugins/open-tremolo
+      hamelatoire-plugins/open-utility
+      hamelatoire-plugins/open-vibrato
+      hamelatoire-plugins/open-wave-editor

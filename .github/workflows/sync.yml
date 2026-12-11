@@ -1,0 +1,41 @@
+name: Sync shared files
+
+# Pushes the files under sync/ to the repositories listed in .github/sync.yml, as one pull
+# request per repository whose copy differs. Runs when sync/ or the list changes, and by hand.
+on:
+  push:
+    branches: [main]
+    paths:
+      - sync/**
+      - .github/sync.yml
+  workflow_dispatch:
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      # The release bot App: needs Contents, Pull requests and Workflows (read and write) on
+      # every repository of the organization, because most synced files are workflows.
+      - id: token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.RELEASE_BOT_APP_ID }}
+          private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+
+      - uses: actions/checkout@v4
+
+      - uses: BetaHuhn/repo-file-sync-action@v1
+        with:
+          GH_INSTALLATION_TOKEN: ${{ steps.token.outputs.token }}
+          CONFIG_PATH: .github/sync.yml
+          COMMIT_PREFIX: "chore(sync):"
+          PR_LABELS: false
+          PR_BODY: >-
+            Shared file from hamelatoire-plugins/.github. Change it there, not here: a change made
+            only in this repository is overwritten by the next sync. No release label, so merging
+            this does not release the plugin.
