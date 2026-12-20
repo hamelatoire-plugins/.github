@@ -5,6 +5,8 @@ group:
   - files:
       - source: sync/workflows/auto-author-assign.yml
         dest: .github/workflows/auto-author-assign.yml
+      - source: sync/workflows/auto-merge.yml
+        dest: .github/workflows/auto-merge.yml
       - source: sync/skills/update-roadmap/SKILL.md
         dest: .claude/skills/update-roadmap/SKILL.md
       - source: sync/skills/update-patch-notes/SKILL.md
