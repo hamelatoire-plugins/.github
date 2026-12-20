@@ -5,6 +5,10 @@ group:
   - files:
       - source: sync/workflows/auto-author-assign.yml
         dest: .github/workflows/auto-author-assign.yml
+      - source: sync/skills/update-roadmap/SKILL.md
+        dest: .claude/skills/update-roadmap/SKILL.md
+      - source: sync/skills/update-patch-notes/SKILL.md
+        dest: .claude/skills/update-patch-notes/SKILL.md
     repos: |
       hamelatoire-plugins/hamelatoire-plugins.github.io
       hamelatoire-plugins/open-auto-filter
