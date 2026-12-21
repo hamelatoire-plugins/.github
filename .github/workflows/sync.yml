@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   sync:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux-orbstack]
     steps:
       # The release bot App: needs Contents, Pull requests and Workflows (read and write) on
       # every repository of the organization, because most synced files are workflows.
